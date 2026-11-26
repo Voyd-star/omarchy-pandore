@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Pandore — next wallpaper, run by pandore-rotate.timer.
+# ~/.config/pandore/rotate.conf: SCOPE=all (rotate whatever theme is active) or SCOPE=pandore (only while Pandore is on).
+set -u
+CONF="$HOME/.config/pandore/rotate.conf"
+SCOPE=pandore
+[[ -f $CONF ]] && . "$CONF"
+if [[ $SCOPE == pandore && "$(omarchy theme current 2>/dev/null)" != "Pandore" ]]; then
+  exit 0
+fi
+exec omarchy theme bg next

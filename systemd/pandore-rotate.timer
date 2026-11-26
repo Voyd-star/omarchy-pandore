@@ -1,0 +1,9 @@
+[Unit]
+Description=Pandore: change wallpaper every @INTERVAL@
+
+[Timer]
+OnActiveSec=@INTERVAL@
+OnUnitActiveSec=@INTERVAL@
+
+[Install]
+WantedBy=timers.target

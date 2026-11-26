@@ -25,9 +25,20 @@ ImageMagick is missing). It installs:
 | `~/.config/omarchy/themes/pandore/` | the theme: wallpapers and one palette per wallpaper |
 | `~/.local/bin/pandore-colors` | reads a wallpaper's colors and applies its palette |
 | `~/.config/systemd/user/pandore-colors.{path,service}` | reapplies the palette when the wallpaper changes |
+| `~/.local/bin/pandore-rotate`, `pandore-rotate.{timer,service}`, `~/.config/pandore/rotate.conf` | optional: changes the wallpaper on a timer |
 
-Options: `./install.sh --no-apply` installs without switching theme; `./install.sh --uninstall` removes all of it
-(switch to another theme first).
+The installer then asks whether to **change the wallpaper automatically**, and if so for which themes (only while
+Pandore is the current theme, or whatever theme is active) and how often (15 min to 3 h). The colors follow every
+change. If another timer already rotates your wallpaper, it offers to turn that one off so the two don't fight.
+
+| Option | Effect |
+|---|---|
+| `--no-apply` | install without switching theme |
+| `--rotate=no\|pandore\|all` | automatic wallpaper change, without asking |
+| `--interval=1h` | how often (`15min`, `30min`, `1h`, `3h`… any systemd time) |
+| `--uninstall` | remove everything (switch to another theme first) |
+
+Rerun `./install.sh` at any time to change your answers.
 
 ## Use
 
