@@ -1,0 +1,8 @@
+[Unit]
+Description=Pandore: colors from the current wallpaper
+
+[Service]
+Type=oneshot
+# Let the wallpaper transition finish before reading the link
+ExecStartPre=/usr/bin/sleep 1
+ExecStart=%h/.local/bin/pandore-colors --follow

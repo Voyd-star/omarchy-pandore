@@ -1,0 +1,10 @@
+[Unit]
+Description=Pandore: follow the wallpaper
+
+[Path]
+# Omarchy repoints ~/.local/state/omarchy/current/background on every wallpaper change.
+PathChanged=%h/.local/state/omarchy/current
+Unit=pandore-colors.service
+
+[Install]
+WantedBy=default.target
