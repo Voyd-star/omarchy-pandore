@@ -21,16 +21,15 @@ warn() { printf '\033[1;33m!!\033[0m %s\n' "$*" >&2; }
 die()  { printf '\033[1;31mxx\033[0m %s\n' "$*" >&2; exit 1; }
 
 if [[ ${1:-} == "--uninstall" ]]; then
+  # Checked first, so a refusal leaves everything in place and working
+  if [[ -d $THEME_DST && "$(omarchy theme current 2>/dev/null)" == "Pandore" ]]; then
+    warn "Pandore is your current theme: switch to another one (omarchy theme switcher), then rerun --uninstall."
+    exit 1
+  fi
   systemctl --user disable --now pandore-colors.path 2>/dev/null || true
   rm -f "$UNIT_DIR/pandore-colors.path" "$UNIT_DIR/pandore-colors.service" "$BIN_DST"
   systemctl --user daemon-reload 2>/dev/null || true
-  if [[ -d $THEME_DST ]]; then
-    if [[ "$(omarchy theme current 2>/dev/null)" == "Pandore" ]]; then
-      warn "Pandore is your current theme: switch to another one (omarchy theme switcher), then rerun --uninstall."
-      exit 1
-    fi
-    rm -r -- "$THEME_DST"
-  fi
+  [[ -d $THEME_DST ]] && rm -r -- "$THEME_DST"
   rm -rf -- "$HOME/.local/state/pandore"
   say "Pandore removed."
   exit 0
